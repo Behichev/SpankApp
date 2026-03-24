@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.behichev.SpankApp.MotionAccessHelper</string>
+	<key>BundleProgram</key>
+	<string>Contents/MacOS/MotionAccessHelper</string>
+	<key>AssociatedBundleIdentifiers</key>
+	<array>
+		<string>com.behichev.SpankApp</string>
+	</array>
+	<key>MachServices</key>
+	<dict>
+		<key>com.behichev.SpankApp.MotionAccessXPC</key>
+		<true/>
+	</dict>
+</dict>
+</plist>

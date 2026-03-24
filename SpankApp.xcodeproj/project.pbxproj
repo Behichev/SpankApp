@@ -55,6 +55,7 @@
 				33680C8A2F729DC100F7A452 /* Sources */,
 				33680C8B2F729DC100F7A452 /* Frameworks */,
 				33680C8C2F729DC100F7A452 /* Resources */,
+				33680CA12F72D51100F7A452 /* Embed Motion Access Helper */,
 			);
 			buildRules = (
 			);
@@ -114,6 +115,27 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		33680CA12F72D51100F7A452 /* Embed Motion Access Helper */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Embed Motion Access Helper";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nHELPER_PACKAGE_DIR=\"${SRCROOT}/HelperTool\"\nHELPER_SUPPORT_DIR=\"${HELPER_PACKAGE_DIR}/Support\"\nHELPER_CONFIGURATION=\"debug\"\nif [ \"${CONFIGURATION}\" = \"Release\" ]; then\n  HELPER_CONFIGURATION=\"release\"\nfi\nHELPER_HOME=\"${PROJECT_TEMP_DIR}/helper-home\"\nmkdir -p \"${HELPER_HOME}/.cache/clang/ModuleCache\"\nmkdir -p \"${HELPER_HOME}/Library/Caches/org.swift.swiftpm\"\nmkdir -p \"${HELPER_HOME}/Library/org.swift.swiftpm/configuration\"\nmkdir -p \"${HELPER_HOME}/Library/org.swift.swiftpm/security\"\nexport HOME=\"${HELPER_HOME}\"\nexport XDG_CACHE_HOME=\"${HELPER_HOME}/.cache\"\nexport CLANG_MODULE_CACHE_PATH=\"${HELPER_HOME}/.cache/clang/ModuleCache\"\nxcrun swift build --disable-sandbox --package-path \"${HELPER_PACKAGE_DIR}\" --product MotionAccessHelper -c \"${HELPER_CONFIGURATION}\"\nHELPER_BIN_DIR=\"$(xcrun swift build --disable-sandbox --package-path \"${HELPER_PACKAGE_DIR}\" -c \"${HELPER_CONFIGURATION}\" --show-bin-path)\"\nHELPER_BINARY=\"${HELPER_BIN_DIR}/MotionAccessHelper\"\nAPP_MACOS_DIR=\"${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/MacOS\"\nAPP_DAEMON_DIR=\"${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Library/LaunchDaemons\"\nmkdir -p \"${APP_MACOS_DIR}\"\nmkdir -p \"${APP_DAEMON_DIR}\"\ncp \"${HELPER_BINARY}\" \"${APP_MACOS_DIR}/MotionAccessHelper\"\ncp \"${HELPER_SUPPORT_DIR}/com.behichev.SpankApp.MotionAccessHelper.plist\" \"${APP_DAEMON_DIR}/com.behichev.SpankApp.MotionAccessHelper.plist\"\nchmod 755 \"${APP_MACOS_DIR}/MotionAccessHelper\"\nif [ \"${CODE_SIGNING_ALLOWED}\" = \"YES\" ]; then\n  if [ -n \"${EXPANDED_CODE_SIGN_IDENTITY}\" ] && [ \"${EXPANDED_CODE_SIGN_IDENTITY}\" != \"-\" ]; then\n    codesign --force --sign \"${EXPANDED_CODE_SIGN_IDENTITY}\" --timestamp=none \"${APP_MACOS_DIR}/MotionAccessHelper\"\n  else\n    codesign --force --sign - --timestamp=none \"${APP_MACOS_DIR}/MotionAccessHelper\"\n  fi\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		33680C8A2F729DC100F7A452 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -163,7 +185,7 @@
 				DEVELOPMENT_TEAM = 75DSYQ758V;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -227,7 +249,7 @@
 				DEVELOPMENT_TEAM = 75DSYQ758V;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -250,11 +272,12 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 75DSYQ758V;
-				ENABLE_APP_SANDBOX = YES;
+				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
@@ -282,11 +305,12 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 75DSYQ758V;
-				ENABLE_APP_SANDBOX = YES;
+				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
